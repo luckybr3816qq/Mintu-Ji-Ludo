@@ -1,0 +1,41 @@
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.use(express.json());
+
+// Mock database for balance
+let userBalance = 0;
+const targetUPI = "8864970453@upi";
+
+// Endpoint to handle deposit
+app.post('/api/deposit', (req, res) => {
+    const { amount, upiId } = req.body;
+
+    if (!amount || !upiId) {
+        return res.status(400).json({ message: "Amount and UPI ID are required." });
+    }
+
+    // In a real scenario, you would call a payment gateway API here.
+    // For this logic, we assume the user sends the correct UPI ID.
+    if (upiId === targetUPI) {
+        userBalance += amount;
+        res.json({ 
+            success: true, 
+            message: `Deposit of ${amount} INR successful via ${targetUPI}.`, 
+            newBalance: userBalance 
+        });
+    } else {
+        res.status(400).json({ success: false, message: "Invalid UPI ID. Please use 8864970453@upi." });
+    }
+});
+
+// Ludo Game Logic Placeholder (Dice Roll)
+app.post('/api/rollDice', (req, res) => {
+    const dice = Math.floor(Math.random() * 6) + 1;
+    res.json({ diceValue: dice });
+});
+
+app.listen(PORT, () => {
+    console.log(`Ludo Real Money Server running on port ${PORT}`);
+});
